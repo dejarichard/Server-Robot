@@ -8,11 +8,11 @@ A Wi-Fi controlled four-wheel robot that follows a line on its own and sprays sa
 
 ## Photos · صور
 
-![The chassis from below: four motors, the sensor board and the wiring](photos/chassis-underside.jpg)
+![The chassis from below: four motors, the sensor board and the wiring](photos/1-chassis-underside.jpg)
 
-![The electronics bay: NodeMCU, MDD10A and the buck converter](photos/electronics-bay.jpg)
+![The electronics bay: NodeMCU, MDD10A and the buck converter](photos/2-electronics-bay.jpg)
 
-![The NodeMCU on its terminal block, with the driver behind](photos/node-and-driver.jpg)
+![The NodeMCU on its terminal block, with the driver behind](photos/3-node-and-driver.jpg)
 
 من الأسفل: المحركات الأربعة ولوحة الحساسات والأسلاك. ثم حجرة الإلكترونيات: اللوحة والداريفر والمحوّل. ثم اللوحة على قاعدتها الخضراء.
 
