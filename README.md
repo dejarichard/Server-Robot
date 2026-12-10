@@ -6,6 +6,16 @@ A Wi-Fi controlled four-wheel robot that follows a line on its own and sprays sa
 
 روبوت بأربع عجلات يُقاد عبر الواي فاي، يتبع خطًا مرسومًا على الأرض بمفرده، ويرشّ المعقّم عندما يرى حساسه شيئًا أمامه. مبني من مشروع على يوتيوب، وأُعيد توصيله حول داريفر Cytron MDD10A.
 
+## Photos · صور
+
+![The chassis from below: four motors, the sensor board and the wiring](photos/chassis-underside.jpg)
+
+![The electronics bay: NodeMCU, MDD10A and the buck converter](photos/electronics-bay.jpg)
+
+![The NodeMCU on its terminal block, with the driver behind](photos/node-and-driver.jpg)
+
+من الأسفل: المحركات الأربعة ولوحة الحساسات والأسلاك. ثم حجرة الإلكترونيات: اللوحة والداريفر والمحوّل. ثم اللوحة على قاعدتها الخضراء.
+
 | | |
 |---|---|
 | **Status** | Manual drive works once sketch 1 is uploaded. Auto mode needs a Nano and a relay bank. · القيادة اليدوية تعمل بعد رفع الكود الأول. الوضع التلقائي يحتاج Arduino Nano ولوحة ريلاي. |
