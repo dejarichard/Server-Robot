@@ -18,7 +18,7 @@ A Wi-Fi controlled four-wheel robot that follows a line on its own and sprays sa
 
 | | |
 |---|---|
-| **Status** | Manual drive works once sketch 1 is uploaded. Auto mode needs a Nano and a relay bank. · القيادة اليدوية تعمل بعد رفع الكود الأول. الوضع التلقائي يحتاج Arduino Nano ولوحة ريلاي. |
+| **Status** | Manual drive sketch compiles but has not been tested on the robot yet. Auto mode needs a Nano and a relay bank. · كود القيادة اليدوية يُترجم بنجاح لكنه لم يُختبر على الروبوت بعد. الوضع التلقائي يحتاج Arduino Nano ولوحة ريلاي. |
 | **Board** | NodeMCU 1.0 (ESP8266) · نود إم سي يو |
 | **Driver** | Cytron MDD10A, one DIR + one PWM per side · داريفر بمدخل اتجاه ومدخل سرعة لكل جهة |
 | **Motors** | 4 × 12 V gear motors, two per driver channel · أربعة محركات 12 فولت، اثنان على كل قناة |
@@ -103,7 +103,7 @@ Which sketch goes where · أي كود لأي لوحة:
 
 | Sketch · الكود | Board · اللوحة | Works today? · يعمل الآن؟ |
 |---|---|---|
-| `sketches/robot_manual_drive` | NodeMCU 1.0 (ESP-12E) | Yes · نعم |
+| `sketches/robot_manual_drive` | NodeMCU 1.0 (ESP-12E) | Compiled, not hardware tested · تُرجم بنجاح ولم يُختبر على العتاد |
 | `sketches/line_follower` | Arduino Nano | No, needs the relay bank · لا، يحتاج لوحة الريلاي |
 | `sketches/spray_head` | Nano or Uno | No, needs the head board · لا، يحتاج لوحة الرأس |
 
@@ -111,7 +111,7 @@ Which sketch goes where · أي كود لأي لوحة:
 2. Plug the NodeMCU in. Windows needs the CH340 driver (most boards) or CP2102. Install it, unplug, replug. · وصّل اللوحة. ويندوز يحتاج تعريف CH340 أو CP2102. ثبّته ثم افصل وأعد التوصيل.
 3. Arduino IDE → File → Preferences → Additional Boards Manager URLs: `http://arduino.esp8266.com/stable/package_esp8266com_index.json`. Then Tools → Board → Boards Manager, search `esp8266`, install. · أضف الرابط في إعدادات البرنامج ثم ثبّت حزمة esp8266 من مدير اللوحات.
 4. Tools → Board: **NodeMCU 1.0 (ESP-12E Module)**. Tools → Port: the new port (COM4 on Windows, `/dev/cu.wchusbserial…` on a Mac). · اختر اللوحة والمنفذ الجديد.
-5. Paste `robot_manual_drive.ino` and fill in your WiFi name and password at the top. · الصق الكود واكتب اسم شبكتك وكلمة سرها في الأعلى.
+5. Paste `robot_manual_drive.ino`. Keep the placeholder WiFi name and password in the committed sketch. This repo is public, so never commit real credentials. Put your real values only in a local copy of the sketch that you never commit (for example a copy outside the repo folder), and upload from that copy. · الصق الكود. أبقِ اسم الشبكة وكلمة السر الوهميين في الكود المرفوع على المستودع، فالمستودع عام ولا يجوز رفع بيانات حقيقية. اكتب بياناتك الحقيقية فقط في نسخة محلية من الكود لا تُرفع أبدًا (مثلًا نسخة خارج مجلد المستودع)، وارفع إلى اللوحة من تلك النسخة.
 6. Battery off, wheels off the ground, board on USB. Click Upload. · البطارية مفصولة، والعجلات مرفوعة، واللوحة على الكبل. ثم ارفع الكود.
 7. If it hangs on "Connecting", hold **FLASH** until it starts writing. Still stuck: hold FLASH, tap **RST**, release FLASH, upload again. · إن توقف عند "Connecting" اضغط زر FLASH حتى يبدأ الكتابة. وإن بقي معلقًا: اضغط FLASH ثم RST ثم ارفع إصبعك عن FLASH وأعد الرفع.
 8. Open Tools → Serial Monitor at **115200**. It prints the address, something like `http://192.168.1.24`. Type that into your phone browser, on the same WiFi. · افتح الشاشة التسلسلية على 115200، وسيطبع عنوانًا مثل `http://192.168.1.24`. اكتبه في متصفح هاتفك على نفس الشبكة.
@@ -147,11 +147,11 @@ The original sketch had no timeout. If the packet never arrived, the motors kept
 
 الكود الأصلي لم يكن فيه أي مؤقت. إن لم تصل الحزمة، بقيت المحركات على آخر أمر. الكود الأول يضيف حارسًا: إن لم يصل أمر خلال 0.8 ثانية تتوقف المحركات. والصفحة ترسل نبضة أربع مرات في الثانية أثناء الضغط على الزر، فانقطاع الواي فاي أو إغلاق المتصفح ينتهي بالتوقف.
 
-### 3. No fuse, no switch · لا يوجد فاصل ولا مفتاح
+### 3. No fuse, no cutoff · لا يوجد فاصل ولا قاطع
 
-There is nothing on the battery positive you can cut in a hurry, and no fuse. Four motors in a skid can pull well past the driver's 10 A per channel. Put a 15 A fuse on the battery positive and a switch you can reach before this drives on the floor. The code cannot protect the driver from a stall; only the fuse can.
+There is nothing on the battery positive you can cut in a hurry, and no fuse. Four motors in a skid can pull well past the driver's rating. The MDD10A is rated 10 A continuous and 30 A peak for up to 10 seconds per channel. Size a DC fuse for the battery wiring and the current you expect, and fit a physical cutoff you can reach quickly, rated for that current. A main battery fuse is not per-channel stall protection: a stalled channel can sit above 10 A without blowing it. The code cannot protect the driver from a stall either, so keep the wheels off the ground for first tests and cut power at once if a motor stalls.
 
-لا يوجد شيء على موجب البطارية يمكن قطعه بسرعة، ولا فاصل. أربعة محركات في انزلاق قد تسحب أكثر من 10 أمبير لكل قناة. ضع فاصلًا 15 أمبير على الموجب ومفتاحًا في متناول يدك قبل التشغيل على الأرض. الكود لا يحمي الداريفر من الانحشار، الفاصل وحده يفعل.
+لا يوجد شيء على موجب البطارية يمكن قطعه بسرعة، ولا فاصل. أربعة محركات في انزلاق قد تسحب أكثر من قدرة الداريفر. الداريفر MDD10A يتحمل 10 أمبير بشكل مستمر و30 أمبير كذروة لمدة تصل إلى 10 ثوانٍ لكل قناة. اختر فاصل تيار مستمر مناسبًا لأسلاك البطارية والتيار المتوقع، وركّب قاطعًا فيزيائيًا في متناول يدك ومناسبًا لذلك التيار. فاصل البطارية الرئيسي ليس حماية لكل قناة من الانحشار، فقد تبقى القناة فوق 10 أمبير دون أن ينقطع. والكود لا يحمي الداريفر من الانحشار أيضًا، لذلك ارفع العجلات عن الأرض في الاختبارات الأولى واقطع الطاقة فورًا إن انحشر محرك.
 
 ### 4. Joints that will shake loose · وصلات ستفك بالاهتزاز
 
